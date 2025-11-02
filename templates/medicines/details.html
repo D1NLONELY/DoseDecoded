@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+
+{% block title %}DoseDecoded - {{ effect }}{% endblock %}
+{% block address %}DoseDecoded - {{ effect }} Details{% endblock %}
+
+{% block content %}
+<div class="py-8">
+    <div class="flex items-center justify-between mb-6">
+        <div>
+            <h1 class="text-2xl font-bold text-blue-700">{{ effect }}</h1>
+            <p class="text-gray-600 text-sm">Side effect of <span class="font-medium">{{ medicine|title }}</span></p>
+        </div>
+        <a 
+            href="{% url 'medicine_results' medicine=medicine %}" 
+            class="text-blue-600 hover:underline text-sm"
+        >
+            ← Back
+        </a>
+    </div>
+    
+    <div class="bg-blue-50 p-6 rounded-lg mb-6 border border-blue-200">
+        <h2 class="text-xl font-semibold text-blue-800 mb-4">Overview</h2>
+        <p class="text-gray-700 leading-relaxed">{{ description }}</p>
+    </div>
+    
+    <div class="mb-6">
+        <h2 class="text-xl font-semibold text-blue-800 mb-4">Research Statistics</h2>
+        
+        <div class="space-y-4">
+            {% for stat in statistics %}
+                <div class="border-l-4 border-blue-500 pl-4 py-2">
+                    <div class="font-medium text-gray-800">{{ stat.title }}</div>
+                    <div class="text-gray-600 mt-1">{{ stat.value }}</div>
+                    {% if stat.source %}
+                        <div class="text-xs text-gray-500 mt-1">Source: {{ stat.source }}</div>
+                    {% endif %}
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+    
+    <div class="bg-red-50 p-4 rounded-lg border border-red-200">
+        <p class="text-sm text-red-700 font-medium">
+            ⚠ Important: This information is for educational purposes only. Always consult with a healthcare 
+            professional before making any decisions about your medication.
+        </p>
+    </div>
+</div>
+{% endblock %}

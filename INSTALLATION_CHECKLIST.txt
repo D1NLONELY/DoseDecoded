@@ -1,0 +1,52 @@
+DoseDecoded - Installation Checklist
+=====================================
+
+Before downloading:
+☐ You have Kali Linux 64-bit installed
+☐ You have internet connection
+☐ You have at least 500 MB free disk space
+
+Download & Extract:
+☐ Downloaded the ZIP file
+☐ Extracted the ZIP file to a location
+☐ Opened terminal in the DoseDecoded folder
+
+Initial Setup:
+☐ Ran: chmod +x setup.sh
+☐ Ran: ./setup.sh (or manual setup)
+☐ Setup completed without errors
+☐ Virtual environment was created
+☐ Database migrations ran successfully
+
+Running the Server:
+☐ Activated virtual environment: source venv/bin/activate
+☐ Started server: python manage.py runserver
+☐ No errors in the terminal
+☐ Server is listening on 127.0.0.1:8000
+
+Testing the Application:
+☐ Opened http://127.0.0.1:8000/ in browser
+☐ Home page loads with "DoseDecoded" title
+☐ Can navigate to search page
+☐ Can search for "ibuprofen"
+☐ Results page shows side effects
+☐ Can click on a side effect for details
+☐ Details page loads with information
+
+Troubleshooting:
+☐ Virtual environment is activated (see (venv) in terminal)
+☐ Python 3 is installed (python3 --version)
+☐ Django is installed (python -m django --version)
+☐ Requirements installed (pip list)
+☐ Database file exists (db.sqlite3)
+
+You're Ready!
+✓ All checks passed - DoseDecoded is ready to use!
+
+Common Commands:
+- Start server: python manage.py runserver
+- Stop server: Ctrl + C
+- Deactivate venv: deactivate
+- Activate venv: source venv/bin/activate
+- Admin panel: http://127.0.0.1:8000/admin/
+- Reset database: rm db.sqlite3 && python manage.py migrate

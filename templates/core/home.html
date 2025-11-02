@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block title %}DoseDecoded - Home{% endblock %}
+
+{% block content %}
+<div class="flex flex-col items-center justify-center py-16 relative min-h-96">
+    <h1 class="text-6xl font-bold text-blue-700 mb-8 text-center">DoseDecoded</h1>
+    <p class="text-gray-600 mb-12 text-center max-w-lg text-lg">
+        Explore and understand medication side effects through comprehensive data analysis.
+    </p>
+    <a href="{% url 'search' %}" class="px-8 py-3 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition-colors font-medium">
+        Get Started
+    </a>
+    
+    <div class="absolute bottom-4 right-8">
+        <p class="text-xs text-red-600 font-semibold">
+            ⚠ This is not a medically verified website.
+        </p>
+    </div>
+</div>
+{% endblock %}

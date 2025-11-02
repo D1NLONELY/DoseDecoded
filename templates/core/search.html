@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+
+{% block title %}DoseDecoded - Search{% endblock %}
+{% block address %}DoseDecoded - Search Medicine{% endblock %}
+
+{% block content %}
+<div class="flex flex-col items-center justify-center py-12">
+    <h1 class="text-3xl font-bold text-blue-700 mb-8">Search Medication</h1>
+    
+    <form method="post" class="w-full max-w-md mb-8">
+        {% csrf_token %}
+        <div class="flex flex-col space-y-4">
+            <input
+                type="text"
+                name="medicine"
+                placeholder="Enter medication name (e.g., ibuprofen)"
+                class="w-full p-4 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                required
+                autocomplete="off"
+            >
+            
+            <button
+                type="submit"
+                class="px-6 py-3 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition-colors font-medium"
+            >
+                Search
+            </button>
+        </div>
+    </form>
+    
+    <div class="text-center w-full max-w-md">
+        <a href="{% url 'home' %}" class="text-blue-600 hover:underline mb-6 inline-block">
+            ← Back to Home
+        </a>
+        
+        <div class="p-4 bg-blue-50 rounded-lg mt-6 border border-blue-200">
+            <h3 class="font-medium text-blue-700 mb-3">Try these examples:</h3>
+            <div class="grid grid-cols-2 gap-2 text-sm">
+                <a href="{% url 'medicine_results' 'ibuprofen' %}" class="text-blue-600 hover:underline hover:font-medium py-1">
+                    Ibuprofen
+                </a>
+                <a href="{% url 'medicine_results' 'paracetamol' %}" class="text-blue-600 hover:underline hover:font-medium py-1">
+                    Paracetamol
+                </a>
+                <a href="{% url 'medicine_results' 'aspirin' %}" class="text-blue-600 hover:underline hover:font-medium py-1">
+                    Aspirin
+                </a>
+                <a href="{% url 'medicine_results' 'amoxicillin' %}" class="text-blue-600 hover:underline hover:font-medium py-1">
+                    Amoxicillin
+                </a>
+                <a href="{% url 'medicine_results' 'ciprofloxacin' %}" class="text-blue-600 hover:underline hover:font-medium py-1">
+                    Ciprofloxacin
+                </a>
+                <a href="{% url 'medicine_results' 'metformin' %}" class="text-blue-600 hover:underline hover:font-medium py-1">
+                    Metformin
+                </a>
+                <a href="{% url 'medicine_results' 'lisinopril' %}" class="text-blue-600 hover:underline hover:font-medium py-1">
+                    Lisinopril
+                </a>
+                <a href="{% url 'medicine_results' 'omeprazole' %}" class="text-blue-600 hover:underline hover:font-medium py-1">
+                    Omeprazole
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

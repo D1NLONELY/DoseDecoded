@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block title %}DoseDecoded - Results for {{ medicine }}{% endblock %}
+{% block address %}DoseDecoded - Results: {{ medicine }}{% endblock %}
+
+{% block content %}
+<div class="py-8">
+    <div class="flex items-center justify-between mb-6">
+        <div>
+            <h1 class="text-2xl font-bold text-blue-700">Side Effects: {{ medicine|title }}</h1>
+        </div>
+        <a href="{% url 'search' %}" class="text-blue-600 hover:underline text-sm">
+            New Search
+        </a>
+    </div>
+    
+    {% if side_effects %}
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-8">
+            {% for effect in side_effects %}
+                <a 
+                    href="{% url 'effect_details' medicine=medicine effect=effect.name %}"
+                    class="block p-4 border border-gray-200 rounded-lg hover:bg-blue-50 hover:border-blue-400 transition-all cursor-pointer"
+                >
+                    <div class="font-medium text-blue-700">{{ effect.name }}</div>
+                    <div class="text-sm text-gray-600 mt-1">{{ effect.frequency }}</div>
+                </a>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="text-center py-8 bg-gray-50 rounded-lg">
+            <p class="text-gray-600">No side effects found for this medication.</p>
+            <p class="text-sm text-gray-500 mt-2">Try another search or check the spelling.</p>
+        </div>
+    {% endif %}
+    
+    <div class="mt-8 p-4 bg-blue-50 rounded-lg border border-blue-200">
+        <h3 class="font-medium text-blue-700 mb-2">About this data</h3>
+        <p class="text-sm text-gray-600">
+            This information is compiled from our database and medical literature. 
+            Always consult with a healthcare professional for medical advice.
+        </p>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}DoseDecoded{% endblock %}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            background-color: #EBF5FF;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+        }
+        .browser-window {
+            background-color: white;
+            border-radius: 0.5rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        .browser-header {
+            display: flex;
+            align-items: center;
+            padding: 0.5rem 1rem;
+            border-bottom: 1px solid #e2e8f0;
+            background-color: #f8fafc;
+        }
+        .browser-dots {
+            display: flex;
+            gap: 0.5rem;
+        }
+        .browser-dot {
+            width: 0.75rem;
+            height: 0.75rem;
+            border-radius: 50%;
+        }
+        .browser-address {
+            height: 2rem;
+            background-color: #f1f5f9;
+            border-radius: 9999px;
+            margin: 0 1rem;
+            flex-grow: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+    </style>
+    {% block extra_css %}{% endblock %}
+</head>
+<body class="min-h-screen flex flex-col items-center justify-center p-4">
+    <div class="w-full max-w-4xl browser-window">
+        <div class="browser-header">
+            <div class="browser-dots">
+                <div class="browser-dot bg-red-500"></div>
+                <div class="browser-dot bg-yellow-500"></div>
+                <div class="browser-dot bg-green-500"></div>
+            </div>
+            <div class="browser-address">
+                <span class="text-gray-500 text-sm">{% block address %}DoseDecoded{% endblock %}</span>
+            </div>
+            <div class="w-6"></div>
+        </div>
+        
+        <div class="browser-content p-8">
+            {% block content %}{% endblock %}
+        </div>
+    </div>
+</body>
+</html>
